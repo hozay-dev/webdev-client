@@ -6,11 +6,16 @@ import * as client from "../client";
 import { emptyUser, useAccountContext, type User } from "../AccountContext";
 export default function Signup() {
   const [user, setUser] = useState<User>(emptyUser);
+  const [verifyPassword, setVerifyPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
   const signup = async () => {
     if (!user.username || !user.password) {
+      return;
+    }
+    if (user.password !== verifyPassword) {
+      setErrorMessage("Passwords don't match");
       return;
     }
     try {
@@ -48,7 +53,21 @@ export default function Signup() {
         placeholder="verify password"
         type="password"
         className="wd-password-verify mb-2 w-full rounded border border-neutral-300 px-3 py-2"
+        value={verifyPassword}
+        onChange={(e) => setVerifyPassword(e.target.value)}
       />
+      <label htmlFor="wd-role" className="mb-1 block text-sm">
+        Role
+      </label>
+      <select
+        id="wd-role"
+        className="mb-2 w-full rounded border border-neutral-300 bg-white px-3 py-2"
+        value={user.role}
+        onChange={(e) => setUser({ ...user, role: e.target.value })}
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       <button
         type="button"
         onClick={signup}

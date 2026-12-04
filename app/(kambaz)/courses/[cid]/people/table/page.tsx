@@ -24,7 +24,12 @@ export default function PeopleTable() {
     load();
   }, [courseId]);
   const onAddUser = async () => {
-    const newUser = await client.createUser(user);
+    // mongo wont save a user without a username and password
+    const newUser = await client.createUser({
+      ...user,
+      username: `newuser${Date.now()}`,
+      password: "password123",
+    });
     await enrollmentsClient.enrollIntoCourse(newUser._id, courseId);
     setUsers([...users, newUser]);
     setUser(emptyUser);

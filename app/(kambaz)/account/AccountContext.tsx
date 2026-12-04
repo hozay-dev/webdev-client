@@ -40,6 +40,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     </AccountContext.Provider>
   );
 }
+// faculty, tas and admins can change course stuff, students cant
+export function isInstructor(user: User | null) {
+  if (!user) {
+    return false;
+  }
+  return ["FACULTY", "TA", "ADMIN"].includes(user.role);
+}
 export function useAccountContext() {
   const value = useContext(AccountContext);
   if (!value) {

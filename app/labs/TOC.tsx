@@ -94,6 +94,14 @@ export default function TOC() {
           );
         })}
       </ul>
+      {/* logins from the seed for trying the final project */}
+      <strong>Final project</strong>
+      <ul id="wd-demo-accounts">
+        <li>Faculty: nick_fury / fury123</li>
+        <li>TA: black_widow / romanoff123</li>
+        <li>Student: iron_man / stark123</li>
+        <li>Student: dark_knight / wayne123</li>
+      </ul>
     </div>
   );
 }

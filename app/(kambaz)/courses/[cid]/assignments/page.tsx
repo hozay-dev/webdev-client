@@ -6,13 +6,13 @@ import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import * as client from "../../client";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
-import { useAccountContext } from "../../../account/AccountContext";
+import { isInstructor, useAccountContext } from "../../../account/AccountContext";
 export default function Assignments() {
   const { cid } = useParams();
   const courseId = String(cid);
   const { currentUser } = useAccountContext();
   // students can still look at assignments, only faculty can change them
-  const isFaculty = currentUser?.role === "FACULTY";
+  const isFaculty = isInstructor(currentUser);
   const assignments = useAssignmentsStore((state) => state.assignments);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
   const deleteAssignment = useAssignmentsStore(

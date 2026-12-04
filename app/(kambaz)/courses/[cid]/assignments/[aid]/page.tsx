@@ -8,7 +8,7 @@ import {
   useAssignmentsStore,
   type Assignment,
 } from "../../../../store/assignmentsStore";
-import { useAccountContext } from "../../../../account/AccountContext";
+import { isInstructor, useAccountContext } from "../../../../account/AccountContext";
 
 // Shared Tailwind form utilities: labels above fields on small screens,
 // right-aligned beside them from md up, and full-width bordered controls.
@@ -25,7 +25,7 @@ export default function AssignmentEditor() {
   const courseId = String(cid);
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const isFaculty = currentUser?.role === "FACULTY";
+  const isFaculty = isInstructor(currentUser);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore(
@@ -64,8 +64,9 @@ export default function AssignmentEditor() {
     }
     router.push(`/courses/${cid}/assignments`);
   };
+  // a disabled fieldset greys out every input so students can only read it
   return (
-    <div id="wd-assignments-editor" className="max-w-3xl">
+    <fieldset id="wd-assignments-editor" className="m-0 max-w-3xl min-w-0 border-0 p-0" disabled={!isFaculty}>
       <label htmlFor="wd-name" className={STACKED_LABEL}>
         Assignment Name
       </label>
@@ -251,6 +252,6 @@ export default function AssignmentEditor() {
           </button>
         )}
       </div>
-    </div>
+    </fieldset>
   );
 }
