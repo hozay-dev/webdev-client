@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as client from "../client";
-import { useAccountContext, type User } from "../AccountContext";
+import { isInstructor, useAccountContext, type User } from "../AccountContext";
 
 const FIELD = "mb-2 w-full rounded border border-neutral-300 px-3 py-2";
 
@@ -69,17 +69,20 @@ export default function Profile() {
         value={profile.email}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
       />
-      <select
-        id="wd-role"
-        className={`${FIELD} bg-white`}
-        value={profile.role}
-        onChange={(e) => setProfile({ ...profile, role: e.target.value })}
-      >
-        <option value="USER">User</option>
-        <option value="ADMIN">Admin</option>
-        <option value="FACULTY">Faculty</option>
-        <option value="STUDENT">Student</option>
-      </select>
+      {/* students dont get to pick their own role, the server ignores it from them too */}
+      {isInstructor(currentUser) && (
+        <select
+          id="wd-role"
+          className={`${FIELD} bg-white`}
+          value={profile.role}
+          onChange={(e) => setProfile({ ...profile, role: e.target.value })}
+        >
+          <option value="USER">User</option>
+          <option value="ADMIN">Admin</option>
+          <option value="FACULTY">Faculty</option>
+          <option value="STUDENT">Student</option>
+        </select>
+      )}
       {/* update is what actually puts my edits back in the context */}
       <button
         type="button"
