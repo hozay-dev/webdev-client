@@ -20,8 +20,9 @@ export default function Profile() {
   }, [currentUser, router]);
   const updateProfile = async () => {
     if (!profile) return;
-    const user = await client.updateUser(profile);
-    setCurrentUser(user);
+    await client.updateUser(profile);
+    // server sends back my old info, use what i typed instead
+    setCurrentUser(profile);
   };
   const signout = async () => {
     await client.signout();

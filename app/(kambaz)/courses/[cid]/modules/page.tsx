@@ -13,10 +13,10 @@ export default function Modules() {
   const addModule = useModulesStore((state) => state.addModule);
   const deleteModule = useModulesStore((state) => state.deleteModule);
   const updateModule = useModulesStore((state) => state.updateModule);
+  const load = async () => {
+    setModules(await client.findModulesForCourse(courseId));
+  };
   useEffect(() => {
-    const load = async () => {
-      setModules(await client.findModulesForCourse(courseId));
-    };
     load();
   }, [courseId]);
   const onAddModule = async (moduleName: string) => {
@@ -30,8 +30,9 @@ export default function Modules() {
     deleteModule(moduleId);
   };
   const onUpdateModule = async (module: CourseModule) => {
-    const saved = await client.updateModule(module);
-    updateModule(saved);
+    // server just sends a status back now
+    await client.updateModule(module);
+    updateModule(module);
   };
   return (
     <div>
