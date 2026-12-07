@@ -26,20 +26,32 @@ export default function Dashboard() {
   useEffect(() => {
     const load = async () => {
       if (currentUser && !showAllCourses) {
-        setCourses(await client.findMyCourses());
+        const myCourses = await client.findMyCourses();
+        if (!ignore) {
+          setCourses(myCourses);
+        }
       } else {
         const allCourses = await client.fetchAllCourses();
-        setCourses(allCourses);
+        if (!ignore) {
+          setCourses(allCourses);
+        }
       }
 
       if (currentUser) {
         const userEnrollments = await enrollmentsClient.findEnrollmentsForUser(
           currentUser._id,
         );
-        setEnrollments(userEnrollments);
+        if (!ignore) {
+          setEnrollments(userEnrollments);
+        }
       }
     };
+    // if Enrollments gets clicked while this is still loading, the older answer cant replace the newer one
+    let ignore = false;
     load();
+    return () => {
+      ignore = true;
+    };
   }, [currentUser, showAllCourses]);
   const onAddCourse = async () => {
     if (!currentUser) return;
