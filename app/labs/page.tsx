@@ -3,6 +3,20 @@ export default function Labs() {
   return (
     <div id="wd-labs">
       <h1>Labs</h1>
+      <h2>Final Project</h2>
+      <ul id="wd-final-project">
+        <li>Team: Jose Diaz, I am the sole author</li>
+        <li>
+          <a href="https://github.com/hozay-dev/webdev-client" id="wd-final-github">
+            Front end GitHub repository
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/hozay-dev/webdev-server" id="wd-final-github-node">
+            Server GitHub repository
+          </a>
+        </li>
+      </ul>
       <ul>
         <li>
           <Link href="/labs/lab1">Lab 1: HTML Examples</Link>
