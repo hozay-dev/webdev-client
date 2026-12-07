@@ -9,7 +9,7 @@ const IDLE = "list-group-item border-0 text-red-600";
 const LINKS = [
   { label: "Home", path: "home", id: "wd-course-home-link" },
   { label: "Modules", path: "modules", id: "wd-course-modules-link" },
-  { label: "Piazza", path: "piazza", id: "wd-course-piazza-link" },
+  { label: "Pazza", path: "pazza", id: "wd-course-piazza-link" },
   { label: "Zoom", path: "zoom", id: "wd-course-zoom-link" },
   { label: "Assignments", path: "assignments", id: "wd-course-assignments-link" },
   { label: "Quizzes", path: "quizzes", id: "wd-course-quizzes-link" },

@@ -11,6 +11,13 @@ export default function Breadcrumb({
   if (section === "table") {
     label = "People";
   }
+  // pazza and quizzes have screens under them and the last part of the url can be an id
+  if (pathname.includes("/pazza")) {
+    label = "Pazza";
+  }
+  if (pathname.includes("/quizzes")) {
+    label = "Quizzes";
+  }
   return (
     <span>
       {course?.name} &gt; {label}
